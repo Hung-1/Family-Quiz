@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ô chữ gia đình · 가족 낱말 퍼즐</title>
+<title>Gender Reveal</title>
 <meta name="claude:search" content="A family gender reveal crossword game in Vietnamese and Korean. Players enter a game code, solve two pastel crosswords and unlock a hidden message that reveals boy or girl.">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -30,10 +30,10 @@ button{cursor:pointer}.go{background:#f4d3d8;border-color:#e3b3bd}
 [hidden]{display:none!important}
 </style></head><body>
 <div style="color:#e3a6b1">♥ <span style="color:#98bbd6">♥</span></div>
-<h1>Ô chữ gia đình<br>가족 낱말 퍼즐</h1><h2>Trai hay gái? · 아들일까, 딸일까?</h2>
-<div id="start"><p>Nhập mã trò chơi · 게임 코드를 입력하세요</p><input id="code" autocomplete="off" aria-label="code"><button class="go" id="begin">Bắt đầu · 시작</button><p id="bad" hidden>Mã chưa đúng · 코드가 맞지 않아요</p></div>
+<h1>Gender Reveal</h1><h2>Trai hay gái? · 아들일까, 딸일까? · Junge oder Mädchen?</h2>
+<div id="start"><p>Nhập mã trò chơi · 게임 코드를 입력하세요<br>Spielcode eingeben</p><input id="code" autocomplete="off" aria-label="code"><button class="go" id="begin">Bắt đầu · 시작</button><p id="bad" hidden>Mã chưa đúng · 코드가 맞지 않아요</p></div>
 <main hidden>
-<div class="tabs"><button data-l="vn">Tiếng Việt</button><button data-l="kr">한국어</button></div>
+<div class="tabs"><button data-l="vn">Tiếng Việt</button><button data-l="kr">한국어</button><button data-l="de">Deutsch</button></div>
 <p id="how" style="font-size:13px;margin-bottom:10px"></p>
 <div id="grid"></div><div class="sec"><div id="st"></div><div id="boxes"></div></div>
 <button class="go" id="show" hidden>🎁 Mở bí mật · 비밀 열기</button>
@@ -43,19 +43,22 @@ button{cursor:pointer}.go{background:#f4d3d8;border-color:#e3b3bd}
 <div id="bar"><div id="q"></div><form id="f"><input id="a" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="answer"><button class="go">OK</button><button type="button" id="hint" aria-label="hint">💡</button><button type="button" id="x" aria-label="close">✕</button></form></div>
 <div id="rev"></div>
 <script>
-const D={"vn": {"w": 13, "h": 14, "entries": [{"a": "XEDAY", "clue": "“Siêu xe” đầu tiên của bé, ba làm tài xế", "r": 0, "c": 0, "d": "a", "n": 1}, {"a": "BINHSUA", "clue": "Bảo bối bé ôm chặt khi đói bụng", "r": 4, "c": 2, "d": "a", "n": 8}, {"a": "CHAU", "clue": "Với ông bà, em bé là … cưng", "r": 5, "c": 9, "d": "a", "n": 9}, {"a": "RONGBIEN", "clue": "Người Hàn nấu canh gì cho mẹ sau sinh? Canh …", "r": 7, "c": 3, "d": "a", "n": 12}, {"a": "ONGNOI", "clue": "Bố của bố", "r": 9, "c": 0, "d": "a", "n": 13}, {"a": "GIADINH", "clue": "Nơi bé sắp được chào đón, có cả bên nội lẫn bên ngoại", "r": 10, "c": 6, "d": "a", "n": 14}, {"a": "EMBE", "clue": "Nhân vật chính của ngày hôm nay", "r": 0, "c": 1, "d": "d", "n": 2}, {"a": "AODAI", "clue": "Trang phục truyền thống Việt Nam, bé mặc ngày Tết siêu đáng yêu", "r": 0, "c": 3, "d": "d", "n": 3}, {"a": "HATRU", "clue": "Bà làm gì để bé ngủ thật ngon?", "r": 0, "c": 7, "d": "d", "n": 4}, {"a": "YEUTHUONG", "clue": "Điều cả nhà sẽ dành cho bé thật nhiều", "r": 0, "c": 12, "d": "d", "n": 5}, {"a": "DAYTHANG", "clue": "Tiệc mừng bé tròn 1 tháng", "r": 1, "c": 10, "d": "d", "n": 6}, {"a": "THOINOI", "clue": "Tiệc mừng bé tròn 1 tuổi", "r": 3, "c": 5, "d": "d", "n": 7}, {"a": "BIM", "clue": "Thứ ba mẹ phải thay cả ngày lẫn đêm", "r": 4, "c": 2, "d": "d", "n": 8}, {"a": "SIEUAM", "clue": "Lần “chụp hình” đầu tiên của bé, khi còn trong bụng mẹ", "r": 6, "c": 8, "d": "d", "n": 10}, {"a": "BANGOAI", "clue": "Mẹ của mẹ", "r": 7, "c": 1, "d": "d", "n": 11}], "secret": {"boy": [[5, 9], [8, 1], [2, 12], [2, 1], [8, 8]], "girl": [[2, 1], [7, 9], [9, 2], [1, 7], [10, 7]]}}, "kr": {"w": 8, "h": 8, "entries": [{"a": "주인공", "clue": "오늘 파티의 진짜 …은 바로 아기!", "r": 0, "c": 5, "d": "a", "n": 1}, {"a": "왕할머니", "clue": "할머니의 엄마", "r": 2, "c": 2, "d": "a", "n": 3}, {"a": "손가락", "clue": "아기가 꼭 쥐는 엄마 아빠의 …", "r": 5, "c": 2, "d": "a", "n": 5}, {"a": "부모님", "clue": "엄마와 아빠를 함께 높여 부르는 말", "r": 6, "c": 0, "d": "a", "n": 6}, {"a": "주머니", "clue": "캥거루 엄마 배에 있는 아기 자리", "r": 0, "c": 5, "d": "d", "n": 1}, {"a": "공원", "clue": "유모차를 끌고 산책 가는 푸른 곳", "r": 0, "c": 7, "d": "d", "n": 2}, {"a": "머리카락", "clue": "갓난아기마다 숱이 많기도, 적기도 한 것", "r": 2, "c": 4, "d": "d", "n": 4}, {"a": "손님", "clue": "오늘 파티에 와 주신 소중한 분들", "r": 5, "c": 2, "d": "d", "n": 5}, {"a": "모자", "clue": "아기 머리를 따뜻하게 감싸 주는 것", "r": 6, "c": 1, "d": "d", "n": 7}], "secret": {"boy": [[2, 2], [7, 1], [6, 2]], "girl": [[0, 7], [0, 5], [6, 2]]}}},V={"MOCHI": {"k": "boy", "en": "It’s a Boy!", "vn": "Là bé trai!", "kr": "아들이에요!", "svn": "CẬU BÉ", "skr": "왕자님", "col": "#cfe0ee", "ink": "#3f627f"}, "LOTUS": {"k": "girl", "en": "It’s a Girl!", "vn": "Là bé gái!", "kr": "딸이에요!", "svn": "BÉ GÁI", "skr": "공주님", "col": "#f4d3d8", "ink": "#9a4f62"}};
+const D={"vn": {"w": 13, "h": 14, "entries": [{"a": "XEDAY", "clue": "“Siêu xe” đầu tiên của bé, ba làm tài xế", "r": 0, "c": 0, "d": "a", "n": 1}, {"a": "BINHSUA", "clue": "Bảo bối bé ôm chặt khi đói bụng", "r": 4, "c": 2, "d": "a", "n": 8}, {"a": "CHAU", "clue": "Với ông bà, em bé là … cưng", "r": 5, "c": 9, "d": "a", "n": 9}, {"a": "RONGBIEN", "clue": "Người Hàn nấu canh gì cho mẹ sau sinh? Canh …", "r": 7, "c": 3, "d": "a", "n": 12}, {"a": "ONGNOI", "clue": "Bố của bố", "r": 9, "c": 0, "d": "a", "n": 13}, {"a": "GIADINH", "clue": "Nơi bé sắp được chào đón, có cả bên nội lẫn bên ngoại", "r": 10, "c": 6, "d": "a", "n": 14}, {"a": "EMBE", "clue": "Nhân vật chính của ngày hôm nay", "r": 0, "c": 1, "d": "d", "n": 2}, {"a": "AODAI", "clue": "Trang phục truyền thống Việt Nam, bé mặc ngày Tết siêu đáng yêu", "r": 0, "c": 3, "d": "d", "n": 3}, {"a": "HATRU", "clue": "Bà làm gì để bé ngủ thật ngon?", "r": 0, "c": 7, "d": "d", "n": 4}, {"a": "YEUTHUONG", "clue": "Điều cả nhà sẽ dành cho bé thật nhiều", "r": 0, "c": 12, "d": "d", "n": 5}, {"a": "DAYTHANG", "clue": "Tiệc mừng bé tròn 1 tháng", "r": 1, "c": 10, "d": "d", "n": 6}, {"a": "THOINOI", "clue": "Tiệc mừng bé tròn 1 tuổi", "r": 3, "c": 5, "d": "d", "n": 7}, {"a": "BIM", "clue": "Thứ ba mẹ phải thay cả ngày lẫn đêm", "r": 4, "c": 2, "d": "d", "n": 8}, {"a": "SIEUAM", "clue": "Lần “chụp hình” đầu tiên của bé, khi còn trong bụng mẹ", "r": 6, "c": 8, "d": "d", "n": 10}, {"a": "BANGOAI", "clue": "Mẹ của mẹ", "r": 7, "c": 1, "d": "d", "n": 11}], "secret": {"boy": [[5, 9], [8, 1], [2, 12], [2, 1], [8, 8]], "girl": [[2, 1], [7, 9], [9, 2], [1, 7], [10, 7]]}}, "kr": {"w": 8, "h": 8, "entries": [{"a": "주인공", "clue": "오늘 파티의 진짜 …은 바로 아기!", "r": 0, "c": 5, "d": "a", "n": 1}, {"a": "왕할머니", "clue": "할머니의 엄마", "r": 2, "c": 2, "d": "a", "n": 3}, {"a": "손가락", "clue": "아기가 꼭 쥐는 엄마 아빠의 …", "r": 5, "c": 2, "d": "a", "n": 5}, {"a": "부모님", "clue": "엄마와 아빠를 함께 높여 부르는 말", "r": 6, "c": 0, "d": "a", "n": 6}, {"a": "주머니", "clue": "캥거루 엄마 배에 있는 아기 자리", "r": 0, "c": 5, "d": "d", "n": 1}, {"a": "공원", "clue": "유모차를 끌고 산책 가는 푸른 곳", "r": 0, "c": 7, "d": "d", "n": 2}, {"a": "머리카락", "clue": "갓난아기마다 숱이 많기도, 적기도 한 것", "r": 2, "c": 4, "d": "d", "n": 4}, {"a": "손님", "clue": "오늘 파티에 와 주신 소중한 분들", "r": 5, "c": 2, "d": "d", "n": 5}, {"a": "모자", "clue": "아기 머리를 따뜻하게 감싸 주는 것", "r": 6, "c": 1, "d": "d", "n": 7}], "secret": {"boy": [[2, 2], [7, 1], [6, 2]], "girl": [[0, 7], [0, 5], [6, 2]]}}, "de": {"w": 13, "h": 14, "entries": [{"a": "ULTRASCHALL", "clue": "Das erste Foto, noch aus dem Bauch", "r": 0, "c": 1, "d": "a", "n": 1}, {"a": "BABY", "clue": "Die Hauptperson des Tages", "r": 4, "c": 0, "d": "a", "n": 8}, {"a": "PAPA", "clue": "Erster Anwärter für die Nachtschicht", "r": 4, "c": 5, "d": "a", "n": 9}, {"a": "LIEBE", "clue": "Davon bekommt das Baby am meisten", "r": 6, "c": 6, "d": "a", "n": 11}, {"a": "KINDERWAGEN", "clue": "Das erste „Auto“ des Babys", "r": 8, "c": 2, "d": "a", "n": 12}, {"a": "NAME", "clue": "Darüber wird monatelang diskutiert", "r": 10, "c": 8, "d": "a", "n": 15}, {"a": "FAMILIE", "clue": "Alle, die heute zusammen feiern", "r": 11, "c": 0, "d": "a", "n": 17}, {"a": "STORCH", "clue": "Bringt laut Märchen die Babys", "r": 13, "c": 1, "d": "a", "n": 18}, {"a": "TEDDY", "clue": "Kuscheltier mit runden Ohren", "r": 0, "c": 3, "d": "d", "n": 2}, {"a": "SCHLAFLIED", "clue": "Wird abends leise gesungen", "r": 0, "c": 6, "d": "d", "n": 3}, {"a": "JÄCKCHEN", "clue": "Oma strickt es schon fleißig", "r": 1, "c": 12, "d": "d", "n": 4}, {"a": "JUBEL", "clue": "Bricht aus, wenn das Geheimnis gelüftet ist", "r": 2, "c": 0, "d": "d", "n": 5}, {"a": "OMA", "clue": "Verwöhnt mit Essen und Küsschen", "r": 2, "c": 8, "d": "d", "n": 6}, {"a": "WIEGE", "clue": "Schaukelndes Bettchen", "r": 2, "c": 10, "d": "d", "n": 7}, {"a": "SCHNULLER", "clue": "Sorgt im Notfall sofort für Ruhe", "r": 5, "c": 4, "d": "d", "n": 10}, {"a": "WINDEL", "clue": "Wird Tag und Nacht gewechselt", "r": 8, "c": 8, "d": "d", "n": 13}, {"a": "OPA", "clue": "Erzählt die besten Geschichten", "r": 9, "c": 1, "d": "d", "n": 14}, {"a": "MAMA", "clue": "Trägt das Baby neun Monate", "r": 10, "c": 10, "d": "d", "n": 16}], "secret": {"boy": [[2, 0], [9, 4], [8, 12], [5, 10], [12, 8]], "girl": [[10, 10], [2, 12], [2, 3], [12, 4], [6, 0]]}}},V={"MOCHI": {"k": "boy", "en": "It’s a Boy!", "vn": "Là bé trai!", "kr": "아들이에요!", "svn": "CẬU BÉ", "skr": "왕자님", "sde": "JUNGE", "de": "Es ist ein Junge!", "col": "#cfe0ee", "ink": "#3f627f"}, "LOTUS": {"k": "girl", "en": "It’s a Girl!", "vn": "Là bé gái!", "kr": "딸이에요!", "svn": "BÉ GÁI", "skr": "공주님", "sde": "MÄDEL", "de": "Es ist ein Mädchen!", "col": "#f4d3d8", "ink": "#9a4f62"}};
 const T={vn:{how:"Chạm vào câu hỏi, gõ đáp án (không cần dấu, không cách).",a:"Hàng ngang",d:"Hàng dọc",s:"Thông điệp bí mật",ph:"Đáp án…"},
+de:{how:"Tippe auf eine Frage und gib die Antwort ein.",a:"Waagerecht",d:"Senkrecht",s:"Geheimes Wort",ph:"Antwort…"},
 kr:{how:"문제를 누르고 정답을 입력하세요.",a:"가로",d:"세로",s:"비밀 메시지",ph:"정답…"}};
 const $=i=>document.getElementById(i),KEY="cw1";
-let S={code:null,lang:"vn",open:{vn:[],kr:[]}},sel=null,shown=false;
+let S={code:null,lang:"vn",open:{vn:[],kr:[],de:[]}},sel=null,shown=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const cellsOf=e=>[...e.a].map((ch,i)=>[(e.r+(e.d=="d"?i:0))+","+(e.c+(e.d=="a"?i:0)),ch]);
 const done=(l,e)=>cellsOf(e).every(x=>S.open[l].includes(x[0]));
 const secretKeys=l=>D[l].secret[V[S.code].k].map(p=>p.join(","));
 const solvedSecret=l=>secretKeys(l).every(k=>S.open[l].includes(k));
-const norm=s=>S.lang=="vn"?s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"D").replace(/\s/g,"").toUpperCase():s.normalize("NFC").replace(/\s/g,"");
+const ready=()=>solvedSecret("de")||solvedSecret("vn")&&solvedSecret("kr");
+const norm=s=>S.lang=="de"?s.normalize("NFC").replace(/\s/g,"").toUpperCase().replace(/Ä/g,"AE").replace(/Ö/g,"OE").replace(/Ü/g,"UE"):S.lang=="vn"?s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"D").replace(/\s/g,"").toUpperCase():s.normalize("NFC").replace(/\s/g,"");
 function draw(){
- const l=S.lang,d=D[l],t=T[l],sec=secretKeys(l),m={},nums={};
+ const l=S.lang;document.querySelector("h2").textContent=l=="vn"?"Trai hay gái?":l=="kr"?"아들일까, 딸일까?":"Junge oder Mädchen?";
+ const d=D[l],t=T[l],sec=secretKeys(l),m={},nums={};
  d.entries.forEach(e=>{nums[e.r+","+e.c]=e.n;cellsOf(e).forEach(([k,ch])=>m[k]=ch)});
  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l));
  $("how").textContent=t.how;
@@ -72,28 +75,28 @@ function draw(){
  $("clues").innerHTML="";
  for(const dr of["a","d"]){const h=document.createElement("h3");h.textContent=t[dr];$("clues").appendChild(h);
   d.entries.filter(e=>e.d==dr).forEach(e=>{const p=document.createElement("p");p.textContent=`${e.n}. ${e.clue} (${e.a.length})`;p.className=(done(l,e)?"done ":"")+(e===sel?"sel":"");p.onclick=()=>pick(e);$("clues").appendChild(p)})}
- $("show").hidden=!(solvedSecret("vn")&&solvedSecret("kr"));
+ $("show").hidden=!ready();
 }
 function pick(e){sel=e;$("bar").style.display="block";$("q").textContent=`${e.n}. ${e.clue} (${e.a.length})`;$("a").value="";$("a").placeholder=T[S.lang].ph;draw();place();$("a").focus({preventScroll:true});$("grid").scrollIntoView({block:"start"})}
 function place(){const b=$("bar"),on=b.style.display=="block",v=window.visualViewport;b.style.top=(v?v.offsetTop:0)+"px";document.body.style.paddingTop=on?b.offsetHeight+10+"px":"14px"}
 window.visualViewport?.addEventListener("resize",place);window.visualViewport?.addEventListener("scroll",place);
 function close(){sel=null;$("bar").style.display="none";place();draw()}
-function open(keys){keys.forEach(k=>{if(!S.open[S.lang].includes(k))S.open[S.lang].push(k)});save();if(!shown&&solvedSecret("vn")&&solvedSecret("kr")){close();reveal()}else draw()}
-$("f").onsubmit=ev=>{ev.preventDefault();if(!sel)return;if(norm($("a").value)==sel.a){const k=cellsOf(sel).map(x=>x[0]);sel=null;$("bar").style.display="none";place();open(k)}else{const b=$("f");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")}};
+function open(keys){keys.forEach(k=>{if(!S.open[S.lang].includes(k))S.open[S.lang].push(k)});save();if(!shown&&ready()){close();reveal()}else draw()}
+$("f").onsubmit=ev=>{ev.preventDefault();if(!sel)return;if(norm($("a").value)==norm(sel.a)){const k=cellsOf(sel).map(x=>x[0]);sel=null;$("bar").style.display="none";place();open(k)}else{const b=$("f");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")}};
 $("hint").onclick=()=>{if(!sel)return;const x=cellsOf(sel).find(x=>!S.open[S.lang].includes(x[0]));if(x)open([x[0]])};
 $("x").onclick=close;
 function reveal(){shown=true;const v=V[S.code],r=$("rev");r.style.display="flex";r.style.background=v.col;r.style.color=v.ink;
- r.innerHTML=`<div class="card"><p>${v.svn} · ${v.skr}</p><p class="en">${v.en}</p><p class="l">${v.vn}</p><p class="l">${v.kr}</p><p style="margin-top:22px;color:#5b4a42;font-size:14px">Chào mừng con đến với gia đình!<br>우리 가족이 된 걸 환영해!</p><p style="margin-top:18px"><button id="back">✕</button></p></div>`;
+ r.innerHTML=`<div class="card"><p>${v.svn} · ${v.skr} · ${v.sde}</p><p class="en">${v.en}</p><p class="l">${v.vn}</p><p class="l">${v.kr}</p><p class="l">${v.de}</p><p style="margin-top:22px;color:#5b4a42;font-size:14px">Chào mừng con đến với gia đình!<br>우리 가족이 된 걸 환영해!</p><p style="margin-top:18px"><button id="back">✕</button></p></div>`;
  $("back").onclick=()=>r.style.display="none";
  for(let i=0;i<60;i++){const h=document.createElement("div");h.className="h";h.textContent="♥";h.style.cssText=`left:${Math.random()*100}vw;color:${i%3?v.ink:"#e8c97a"};font-size:${12+Math.random()*22}px;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*2}s`;document.body.appendChild(h);setTimeout(()=>h.remove(),9500)}}
 $("show").onclick=reveal;
 function start(){$("start").hidden=true;document.querySelector("main").hidden=false;draw()}
-$("begin").onclick=()=>{const c=$("code").value.trim().toUpperCase();if(!V[c]){$("bad").hidden=false;return}if(S.code!=c)S={code:c,lang:"vn",open:{vn:[],kr:[]}};save();start()};
+$("begin").onclick=()=>{const c=$("code").value.trim().toUpperCase();if(!V[c]){$("bad").hidden=false;return}if(S.code!=c)S={code:c,lang:"vn",open:{vn:[],kr:[],de:[]}};save();start()};
 $("code").onkeydown=e=>{if(e.key=="Enter")$("begin").click()};
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();close()});
-let armed=0;$("reset").onclick=()=>{if(!armed){armed=1;$("reset").textContent="Chắc chưa? · 정말요?";setTimeout(()=>{armed=0;$("reset").textContent="↺ Chơi lại · 다시 하기"},3000);return}try{localStorage.removeItem(KEY)}catch(e){}S={code:null,lang:"vn",open:{vn:[],kr:[]}};shown=false;sel=null;$("bar").style.display="none";place();$("code").value="";$("start").hidden=false;document.querySelector("main").hidden=true};
+let armed=0;$("reset").onclick=()=>{if(!armed){armed=1;$("reset").textContent="Chắc chưa? · 정말요?";setTimeout(()=>{armed=0;$("reset").textContent="↺ Chơi lại · 다시 하기"},3000);return}try{localStorage.removeItem(KEY)}catch(e){}S={code:null,lang:"vn",open:{vn:[],kr:[],de:[]}};shown=false;sel=null;$("bar").style.display="none";place();$("code").value="";$("start").hidden=false;document.querySelector("main").hidden=true};
 addEventListener("resize",()=>S.code&&draw());
-function boot(h){try{const s=h&&h.code?h:JSON.parse(localStorage.getItem(KEY));if(s&&V[s.code]){S=s;shown=solvedSecret("vn")&&solvedSecret("kr");start()}}catch(e){}}
+function boot(h){try{const s=h&&h.code?h:JSON.parse(localStorage.getItem(KEY));if(s&&V[s.code]){S=s;S.open.de||=[];shown=ready();start()}}catch(e){}}
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 </script></body></html>
